@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevArcade | 15 Vanilla JS Mini-Apps</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0b0f19;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: -0.5px;
+    }
+
+    nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #f8fafc;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3.5rem 1.5rem 2.5rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: #94a3b8;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 360px;
+      background-color: #111827;
+      border: 1px solid #1f2937;
+      color: #f8fafc;
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      outline: none;
+      text-align: center;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: #38bdf8;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background-color: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background-color: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+    }
+
+    .projects {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1rem 2rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #38bdf8;
+      margin-bottom: 0.65rem;
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: #94a3b8;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+
+    .card a {
+      display: inline-block;
+      text-align: center;
+      background-color: #1e293b;
+      color: #f8fafc;
+      text-decoration: none;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .card a:hover {
+      background-color: #38bdf8;
+      color: #0f172a;
+    }
+
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 2rem;
+      color: #64748b;
+      font-size: 0.9rem;
+      border-top: 1px solid #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">DevArcade</div>
+    <nav>
+      <a href="#projects">All Apps (15)</a>
+      <a href="https://github.com" target="_blank">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Vanilla Web Mini-Apps</h1>
+    <p>A collection of 15 fast, zero-dependency tools and browser games built from scratch with HTML5, CSS3, and JavaScript.</p>
+
+    <div class="controls">
+      <input type="text" id="search-input" class="search-input" placeholder="Search apps (e.g. Snake, Calculator, QR)...">
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All (15)</button>
+        <button class="filter-btn" data-filter="tool">Tools (9)</button>
+        <button class="filter-btn" data-filter="game">Games (6)</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="projects" class="projects">
+    <!-- Tools -->
+    <article class="card" data-category="tool">
+      <div>
+        <span class="tag">Tool</span>
+        <h2>Daily Spark ✨</h2>
+        <p>Random motivational quote generator with dynamic background gradients and clipboard copy.</p>
+      </div>
+      <a href="./daily-spark/index.html">Launch App →</a>
+    </article>
+
+    <article class="card" data-category="tool">
+      <div>
+        <span class="tag">Tool</span>
+        <h2>ZenPulse ⏱️</h2>
+        <p>Dark-mode Pomodoro focus timer with preset work/break intervals and live tab countdown.</p>
+      </div>
+      <a href="./zen-pulse/index.html">Launch App →</a>
+    </article>
+
+    <article class="card" data-category="tool">
+      <div>
+        <span class="tag">Tool</span>
+        <h2>KeyForge 🔐</h2>
+        <p>Cryptographically secure password generator with custom length and character toggles.</p>
+      </div>
+      <a href="./key-forge/index.html">Launch App →</a>
+    </article>
+
+    <article class="card" data-category="tool">
+      <div>
+        <span class="tag">Tool</span>
+        <h2>CoinFlow 💸</h2>
+        <p>Personal expense and budget tracker with live balance summary and localStorage persistence.</p>
+      </div>
+      <a href="./coin-flow/index.html">Launch App →</a>
+    </article>
+
+    <article class="card" data-category="tool">
+      <div>
+        <span class="tag">Tool</span>
+        <h2>CalcNova 🧮</h2>
+        <p>Modern calculator featuring equation history, percentage math, and keyboard shortcuts.</p>
+      </div>
+      <a href="./calc-nova/index.html">Launch App →</a>
+    </article>
+
+    <article class="card" data-category="tool">
+      <div>
+        <span class="tag">Tool</span>
+        <h2>GradLab 🌈</h2>
+        <p>Interactive CSS linear gradient generator with angle slider, randomizer, and code copy.</p>
+      </div>
+      <a href="./grad-lab/index.html">Launch App →</a>
+    </article>
+
+    <article class="card" data-category="tool">
+      <div>
+        <span class="tag">Tool</span>
+        <h2>MarkNote 📝</h2>
+        <p>Real-time split-pane Markdown previewer with HTML export and built-in syntax cheat sheet.</p>
+      </div>
+      <a href="./mark-note/index.html">Launch App →</a>
+    </article>
+
+    <article class="card" data-category="tool">
+      <div>
+        <span class="tag">Tool</span>
+        <h2>TaskFlow ✅</h2>
+        <p>Minimal to-do manager with active/completed filters and automatic browser storage.</p>
+      </div>
+      <a href="./task-flow/index.html">Launch App →</a>
+    </article>
+
+    <article class="card" data-category="tool">
+      <div>
+        <span class="tag">Tool</span>
+        <h2>SkyPulse ⛅</h2>
+        <p>Live weather dashboard fetching real-time temperature, humidity, and wind for any city.</p>
+      </div>
+      <a href="./sky-pulse/index.html">Launch App →</a>
+    </article>
+
+    <article class="card" data-category="tool">
+      <div>
+        <span class="tag">Tool</span>
+        <h2>ChronoLap ⏲️</h2>
+        <p>Precision centisecond stopwatch with unlimited lap split recording and delta timing.</p>
+      </div>
+      <a href="./chrono-lap/index.html">Launch App →</a>
+    </article>
+
+    <article class="card" data-category="tool">
+      <div>
+        <span class="tag">Tool</span>
+        <h2>MetricShift 📏</h2>
+        <p>Instant unit converter supporting Length, Weight, and Temperature with one-click swap.</p>
+      </div>
+      <a href="./metric-shift/index.html">Launch App →</a>
+    </article>
+
+    <article class="card" data-category="tool">
+      <div>
+        <span class="tag">Tool</span>
+        <h2>QRForge 📱</h2>
+        <p>Instant QR code generator with resolution presets and one-click PNG download.</p>
+      </div>
+      <a href="./qr-forge/index.html">Launch App →</a>
+    </article>
+
+    <!-- Games & Creative -->
+    <article class="card" data-category="game">
+      <div>
+        <span class="tag">Game</span>
+        <h2>FlipMatch 🃏</h2>
+        <p>Classic 4×4 memory card matching game with move counter and Fisher-Yates shuffling.</p>
+      </div>
+      <a href="./flip-match/index.html">Play Game →</a>
+    </article>
+
+    <article class="card" data-category="game">
+      <div>
+        <span class="tag">Game</span>
+        <h2>MoleBash 🐹</h2>
+        <p>30-second Whack-a-Mole arcade challenge with instant hit feedback and score tracking.</p>
+      </div>
+      <a href="./mole-bash/index.html">Play Game →</a>
+    </article>
+
+    <article class="card" data-category="game">
+      <div>
+        <span class="tag">Game</span>
+        <h2>SwiftType ⌨️</h2>
+        <p>Real-time typing speed test measuring WPM and character-by-character accuracy.</p>
+      </div>
+      <a href="./swift-type/index.html">Play Game →</a>
+    </article>
+
+    <article class="card" data-category="game">
+      <div>
+        <span class="tag">Game</span>
+        <h2>PixelCraft 🎨</h2>
+        <p>16×16 pixel art sketchpad with custom color picker, eraser tool, and grid toggle.</p>
+      </div>
+      <a href="./pixel-craft/index.html">Open Canvas →</a>
+    </article>
+
+    <article class="card" data-category="game">
+      <div>
+        <span class="tag">Game</span>
+        <h2>GridTac ❌⭕</h2>
+        <p>Two-player Tic-Tac-Toe with automatic win-line highlighting and draw detection.</p>
+      </div>
+      <a href="./grid-tac/index.html">Play Game →</a>
+    </article>
+
+    <article class="card" data-category="game">
+      <div>
+        <span class="tag">Game</span>
+        <h2>NeonSnake 🐍</h2>
+        <p>HTML5 Canvas Snake arcade game with persistent high scores and mobile D-pad controls.</p>
+      </div>
+      <a href="./neon-snake/index.html">Play Game →</a>
+    </article>
+
+    <article class="card" data-category="game">
+      <div>
+        <span class="tag">Game</span>
+        <h2>ClashRPS 🪨📄✂️</h2>
+        <p>Rock Paper Scissors arena against the CPU with live scoreboard and round status.</p>
+      </div>
+      <a href="./clash-rps/index.html">Play Game →</a>
+    </article>
+
+    <article class="card" data-category="game">
+      <div>
+        <span class="tag">Game</span>
+        <h2>BeatBox 🥁</h2>
+        <p>Procedural Web Audio API synth drum pad playable with mouse clicks or keys A–H.</p>
+      </div>
+      <a href="./beat-box/index.html">Launch Pad →</a>
+    </article>
+
+    <article class="card" data-category="game">
+      <div>
+        <span class="tag">Game</span>
+        <h2>QuizPulse 🧠</h2>
+        <p>Interactive web development trivia quiz with animated progress bar and score summary.</p>
+      </div>
+      <a href="./quiz-pulse/index.html">Start Quiz →</a>
+    </article>
+  </main>
+
+  <footer>
+    Built with HTML5, CSS3 & Vanilla JavaScript
+  </footer>
+
+  <script>
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("search-input");
+    const cards = document.querySelectorAll(".card");
+
+    let activeCategory = "all";
+
+    // Update filter counts dynamically
+    const toolCount = document.querySelectorAll('.card[data-category="tool"]').length;
+    const gameCount = document.querySelectorAll('.card[data-category="game"]').length;
+    const totalCount = cards.length;
+
+    document.querySelector('nav a[href="#projects"]').textContent = `All Apps (${totalCount})`;
+    document.querySelector('[data-filter="all"]').textContent = `All (${totalCount})`;
+    document.querySelector('[data-filter="tool"]').textContent = `Tools (${toolCount})`;
+    document.querySelector('[data-filter="game"]').textContent = `Games & Creative (${gameCount})`;
+
+    function filterCards() {
+      const query = searchInput.value.toLowerCase().trim();
+
+      cards.forEach((card) => {
+        const matchesCategory =
+          activeCategory === "all" || card.dataset.category === activeCategory;
+        const text = card.textContent.toLowerCase();
+        const matchesSearch = text.includes(query);
+
+        if (matchesCategory && matchesSearch) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.filter;
+        filterCards();
+      });
+    });
+
+    searchInput.addEventListener("input", filterCards);
+  </script>
+</body>
+</html>
