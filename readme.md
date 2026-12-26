@@ -16,7 +16,7 @@ A sleek, dark-mode QR code generator built with vanilla HTML, CSS, and JavaScrip
 
 \- \*\*Responsive Dark UI:\*\* Clean card layout built with CSS Grid and Flexbox.
 
-
+[click to view]( https://minshida-latheef.github.io/qr-code-generator-js/)
 
 \## Getting Started
 
