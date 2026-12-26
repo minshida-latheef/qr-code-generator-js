@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QRForge | Instant QR Code Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>QRForge</h1>
+    <p class="subtitle">Generate & download QR codes in seconds</p>
+
+    <form id="qr-form">
+      <input type="text" id="qr-input" placeholder="Enter URL or text..." value="https://github.com" required>
+      <select id="qr-size" aria-label="QR Code Size">
+        <option value="200">200 × 200</option>
+        <option value="300" selected>300 × 300</option>
+        <option value="400">400 × 400</option>
+      </select>
+      <button type="submit" class="primary">Generate</button>
+    </form>
+
+    <div class="qr-box">
+      <img id="qr-img" src="" alt="Generated QR Code">
+    </div>
+
+    <button id="download-btn" class="secondary">Download PNG</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
